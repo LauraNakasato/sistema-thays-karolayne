@@ -76,8 +76,8 @@ export default function Hero() {
                     variants={photoVariants}
                     className="w-full md:w-[50%] lg:w-[45%] flex justify-center md:justify-end"
                 >
-                    {/* Aqui está o truque: w-[280px] no telemóvel, mas md:w-full e max-w muito maior no PC */}
-                    <div className="relative w-[280px] sm:w-[320px] md:w-full md:max-w-[420px] lg:max-w-[500px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
+                    {/* Limites de largura ajustados: md:max-w-[360px] lg:max-w-[420px] para evitar o corte no fundo */}
+                    <div className="relative w-[280px] sm:w-[320px] md:w-full md:max-w-[360px] lg:max-w-[420px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
                                     rounded-t-[10rem] rounded-b-[1.5rem] md:rounded-b-[2rem]">
 
                         <Image
