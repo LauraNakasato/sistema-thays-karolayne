@@ -14,8 +14,35 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Thays Karolayne | Psicóloga Clínica",
-  description: "Cuidar da mente é transformar vidas. Atendimento on-line e presencial.",
+  title: "Dra. Thays Karolayne | Psicóloga Clínica",
+  description: "Atendimento psicológico on-line e presencial em Condado - PE. Terapia focada em autoconhecimento, Neuropsicologia e TEA. Agende sua consulta (CRP 02/32365).",
+  keywords: ["Psicóloga", "Psicologia Clínica", "Terapia On-line", "Psicóloga Condado PE", "Neuropsicologia", "Terapia ABA", "Saúde Mental"],
+  authors: [{ name: "Dra. Thays Karolayne" }],
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  icons: {
+    icon: '/icon.png',
+    apple: '/apple-icon.png',
+  },
+  openGraph: {
+    title: "Dra. Thays Karolayne | Psicóloga Clínica",
+    description: "Um espaço de acolhimento, ética e ciência dedicado a transformar trajetórias e promover saúde mental de forma integral.",
+    url: 'https://seusiteaqui.com.br', // Lembre-se de colocar o domínio oficial aqui depois
+    siteName: 'Dra. Thays Karolayne',
+    images: [
+      {
+        url: '/sobre.png', // Aparece ao compartilhar o link no WhatsApp
+        width: 800,
+        height: 600,
+        alt: 'Dra. Thays Karolayne - Psicóloga',
+      },
+    ],
+    locale: 'pt_BR',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({

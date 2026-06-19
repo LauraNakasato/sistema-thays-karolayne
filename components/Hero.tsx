@@ -5,7 +5,6 @@ import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 
 export default function Hero() {
-    // Mensagem atualizada com "Dra. Thays"
     const mensagem = "Olá, Dra. Thays! Vim pelo site e gostaria de saber mais sobre o agendamento de consultas.";
     const whatsappLink = `https://wa.me/5581999259765?text=${encodeURIComponent(mensagem)}`;
 
@@ -23,12 +22,12 @@ export default function Hero() {
     };
 
     const photoVariants: Variants = {
-        hidden: { opacity: 0, x: 30 },
-        visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut", delay: 0.3 } },
+        hidden: { opacity: 0, scale: 0.95 },
+        visible: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: "easeOut", delay: 0.2 } },
     };
 
     return (
-        <section id="inicio" className="relative h-[calc(100vh-80px)] min-h-[600px] w-full px-6 md:px-12 lg:px-20 overflow-hidden bg-[var(--color-brand-bg)] flex items-center">
+        <section id="inicio" className="relative min-h-[calc(100vh-80px)] w-full px-6 md:px-12 lg:px-20 overflow-hidden bg-[var(--color-brand-bg)] flex items-center py-16 md:py-0">
 
             {/* Elementos decorativos de fundo */}
             <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[var(--color-brand-accent)]/10 rounded-full blur-3xl pointer-events-none" />
@@ -39,19 +38,19 @@ export default function Hero() {
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 lg:gap-16"
+                className="relative z-10 w-full max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-10 lg:gap-16"
             >
                 {/* Coluna da Esquerda: Textos */}
-                <div className="w-full md:w-[55%] flex flex-col items-start text-left mt-[-30px] md:mt-0">
+                <div className="w-full md:w-[50%] lg:w-[55%] flex flex-col items-center md:items-start text-center md:text-left">
                     <motion.div variants={itemVariants} className="mb-6 lg:mb-8">
-                        <span className="inline-block border border-[var(--color-brand-accent)]/30 px-4 py-2 rounded-full text-[10px] md:text-xs font-medium tracking-[0.2em] uppercase text-[var(--color-brand-accent)] bg-white/40 backdrop-blur-sm">
+                        <span className="inline-block border border-[var(--color-brand-accent)]/30 px-4 py-2 rounded-full text-[10px] md:text-xs font-medium tracking-[0.2em] uppercase text-[var(--color-brand-accent)] bg-white/40 backdrop-blur-sm mt-4 md:mt-0">
                             Psicóloga Clínica • CRP 02/32365
                         </span>
                     </motion.div>
 
                     {/* Título Principal */}
-                    <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl lg:text-6xl font-light text-[var(--color-brand-text)] mb-6 leading-[1.15] w-full">
-                        Cuidar da mente é <br />
+                    <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light text-[var(--color-brand-text)] mb-6 leading-[1.15] w-full">
+                        Cuidar da mente é <br className="hidden sm:block" />
                         <span className="font-serif italic text-[var(--color-brand-accent)]">transformar vidas.</span>
                     </motion.h1>
 
@@ -64,7 +63,7 @@ export default function Hero() {
                             href={whatsappLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-3 bg-[var(--color-brand-cta)] text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-xs md:text-sm font-medium tracking-[0.15em] uppercase shadow-xl shadow-[var(--color-brand-cta)]/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[var(--color-brand-cta)]/30 hover:bg-[var(--color-brand-cta)]/90"
+                            className="inline-flex items-center gap-3 bg-[var(--color-brand-cta)] text-white px-8 py-4 rounded-full text-xs md:text-sm font-medium tracking-[0.15em] uppercase shadow-xl shadow-[var(--color-brand-cta)]/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[var(--color-brand-cta)]/30 hover:bg-[var(--color-brand-cta)]/90"
                         >
                             <MessageCircle size={20} strokeWidth={1.5} />
                             Agendar Consulta
@@ -72,12 +71,13 @@ export default function Hero() {
                     </motion.div>
                 </div>
 
-                {/* Coluna da Direita: Foto da Thays limpa */}
+                {/* Coluna da Direita: Foto da Thays */}
                 <motion.div
                     variants={photoVariants}
-                    className="w-full md:w-[45%] flex justify-center md:justify-end"
+                    className="w-full md:w-[50%] lg:w-[45%] flex justify-center md:justify-end"
                 >
-                    <div className="relative w-full max-w-[320px] lg:max-w-[380px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
+                    {/* Aqui está o truque: w-[280px] no telemóvel, mas md:w-full e max-w muito maior no PC */}
+                    <div className="relative w-[280px] sm:w-[320px] md:w-full md:max-w-[420px] lg:max-w-[500px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
                                     rounded-t-[10rem] rounded-b-[1.5rem] md:rounded-b-[2rem]">
 
                         <Image
