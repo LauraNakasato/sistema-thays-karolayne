@@ -27,8 +27,8 @@ export default function Hero() {
     };
 
     return (
-        // py-6 no mobile para economizar espaço
-        <section id="inicio" className="relative min-h-[calc(100vh-80px)] w-full px-6 md:px-12 lg:px-20 overflow-hidden bg-[var(--color-brand-bg)] flex items-center py-6 md:py-0">
+        // Alterado de 'items-center' para 'items-start pt-6' no mobile (puxa para cima) e 'md:items-center md:pt-0' no PC
+        <section id="inicio" className="relative min-h-[calc(100vh-80px)] w-full px-6 md:px-12 lg:px-20 overflow-hidden bg-[var(--color-brand-bg)] flex items-start md:items-center pt-8 pb-10 md:py-0">
 
             {/* Elementos decorativos de fundo */}
             <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[var(--color-brand-accent)]/10 rounded-full blur-3xl pointer-events-none" />
@@ -38,22 +38,22 @@ export default function Hero() {
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="relative z-10 w-full max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-4 md:gap-10 lg:gap-16"
+                className="relative z-10 w-full max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-6 md:gap-10 lg:gap-16"
             >
-                {/* Coluna da Esquerda: Textos (Reduzi margens inferiores aqui também) */}
+                {/* Coluna da Esquerda: Textos */}
                 <div className="w-full md:w-[50%] lg:w-[55%] flex flex-col items-center md:items-start text-center md:text-left">
                     <motion.div variants={itemVariants} className="mb-4 lg:mb-6">
-                        <span className="inline-block border border-[var(--color-brand-accent)]/30 px-3 py-1 rounded-full text-[9px] md:text-xs font-medium tracking-[0.2em] uppercase text-[var(--color-brand-accent)] bg-white/40 backdrop-blur-sm">
+                        <span className="inline-block border border-[var(--color-brand-accent)]/30 px-3 py-1.5 rounded-full text-[9px] md:text-xs font-medium tracking-[0.2em] uppercase text-[var(--color-brand-accent)] bg-white/40 backdrop-blur-sm">
                             Psicóloga Clínica • CRP 02/32365
                         </span>
                     </motion.div>
 
-                    <motion.h1 variants={itemVariants} className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-light text-[var(--color-brand-text)] mb-4 leading-[1.1] w-full">
+                    <motion.h1 variants={itemVariants} className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-light text-[var(--color-brand-text)] mb-4 leading-[1.15] w-full">
                         Cuidar da mente é <br className="hidden sm:block" />
                         <span className="font-serif italic text-[var(--color-brand-accent)]">transformar vidas.</span>
                     </motion.h1>
 
-                    <motion.p variants={itemVariants} className="text-sm md:text-lg lg:text-xl text-[var(--color-brand-text)]/80 mb-6 max-w-lg font-light leading-relaxed">
+                    <motion.p variants={itemVariants} className="text-sm md:text-lg lg:text-xl text-[var(--color-brand-text)]/80 mb-8 max-w-lg font-light leading-relaxed">
                         Atendimento on-line e presencial. Um espaço seguro para você se sentir ouvido(a) e acolhido(a).
                     </motion.p>
 
@@ -62,7 +62,7 @@ export default function Hero() {
                             href={whatsappLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 bg-[var(--color-brand-cta)] text-white px-6 py-3 rounded-full text-[11px] md:text-sm font-medium tracking-[0.15em] uppercase shadow-xl transition-all duration-300 hover:scale-105"
+                            className="inline-flex items-center gap-2 bg-[var(--color-brand-cta)] text-white px-8 py-3.5 rounded-full text-xs md:text-sm font-medium tracking-[0.15em] uppercase shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[var(--color-brand-cta)]/90"
                         >
                             <MessageCircle size={18} strokeWidth={1.5} />
                             Agendar Consulta
@@ -70,14 +70,14 @@ export default function Hero() {
                     </motion.div>
                 </div>
 
-                {/* Coluna da Direita: Foto da Thays (Ajustada para o mobile) */}
+                {/* Coluna da Direita: Foto da Thays (Aumentada no mobile para preencher melhor) */}
                 <motion.div
                     variants={photoVariants}
                     className="w-full md:w-[50%] lg:w-[45%] flex justify-center md:justify-end"
                 >
-                    {/* Diminuído ligeiramente o tamanho máximo no mobile */}
-                    <div className="relative w-[220px] sm:w-[260px] md:w-full md:max-w-[360px] lg:max-w-[420px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
-                                    rounded-t-[8rem] rounded-b-[1.5rem] md:rounded-b-[2rem]">
+                    {/* Largura no mobile aumentada de 220px para 270px (w-[270px]) */}
+                    <div className="relative w-[270px] sm:w-[320px] md:w-full md:max-w-[360px] lg:max-w-[420px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
+                                    rounded-t-[10rem] rounded-b-[1.5rem] md:rounded-b-[2rem]">
 
                         <Image
                             src="/perfil-thays.jpg"
