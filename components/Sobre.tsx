@@ -16,29 +16,19 @@ export default function Sobre() {
 
     return (
         <section id="sobre" className="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-white overflow-hidden">
+            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-2 md:gap-12 lg:gap-20">
 
-            {/* Mudámos para flex-col normal, assim a ordem no código é a ordem que aparece no ecrã do telemóvel */}
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-12 lg:gap-20">
-
-                {/* 1. TÍTULO NO MOBILE (Aparece em cima da foto, mas fica ESCONDIDO no PC) */}
+                {/* 1. TÍTULO "SOBRE MIM" NO MOBILE (Fica sozinho em cima da foto) */}
                 <motion.div
                     variants={textVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="w-full md:hidden flex flex-col items-start text-left"
+                    className="w-full md:hidden flex justify-start mb-6"
                 >
-                    <span className="text-[var(--color-brand-text)]/50 font-medium tracking-widest uppercase text-xs mb-4">
+                    <span className="text-[var(--color-brand-text)]/50 font-medium tracking-widest uppercase text-xs">
                         Sobre Mim
                     </span>
-                    <div>
-                        <h2 className="text-4xl font-light text-[#9C795E] leading-tight tracking-tight mb-2">
-                            Dra. Thays Karolayne
-                        </h2>
-                        <h3 className="text-lg font-light text-[var(--color-brand-text)]/70 tracking-wide">
-                            Psicóloga Clínica • CRP 02/32365
-                        </h3>
-                    </div>
                 </motion.div>
 
                 {/* 2. FOTO (Fica no meio no telemóvel, e na Esquerda no PC) */}
@@ -47,7 +37,7 @@ export default function Sobre() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="w-full md:w-[40%] flex justify-center"
+                    className="w-full md:w-[40%] flex justify-center mb-8 md:mb-0"
                 >
                     <div className="relative w-full max-w-[300px] md:max-w-full aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-xl shadow-black/5 bg-[var(--color-brand-bg)] border border-[var(--color-brand-accent)]/10">
                         <Image
@@ -60,7 +50,7 @@ export default function Sobre() {
                     </div>
                 </motion.div>
 
-                {/* 3. TEXTO (Parágrafos ficam em baixo da foto no telemóvel. No PC, agrupa o Título + Parágrafos na Direita) */}
+                {/* 3. TEXTO (Fica em baixo da foto no telemóvel, e na Direita no PC) */}
                 <motion.div
                     variants={textVariants}
                     initial="hidden"
@@ -68,11 +58,12 @@ export default function Sobre() {
                     viewport={{ once: true, margin: "-100px" }}
                     className="w-full md:w-[60%] flex flex-col items-start text-left"
                 >
-                    {/* TÍTULO NO PC (Fica ESCONDIDO no telemóvel, mas visível no PC) */}
-                    <div className="hidden md:block mb-8">
-                        <span className="text-[var(--color-brand-text)]/50 font-medium tracking-widest uppercase text-xs mb-4 block">
+                    <div className="mb-8">
+                        {/* TÍTULO "SOBRE MIM" NO PC (Escondido no mobile, pois já o colocámos lá em cima) */}
+                        <span className="hidden md:block text-[var(--color-brand-text)]/50 font-medium tracking-widest uppercase text-xs mb-4">
                             Sobre Mim
                         </span>
+
                         <h2 className="text-4xl md:text-5xl font-light text-[#9C795E] leading-tight tracking-tight mb-2">
                             Dra. Thays Karolayne
                         </h2>
@@ -81,7 +72,6 @@ export default function Sobre() {
                         </h3>
                     </div>
 
-                    {/* PARÁGRAFOS (Visíveis em todos os ecrãs) */}
                     <div className="space-y-6 text-base md:text-lg text-[var(--color-brand-text)]/80 font-light leading-relaxed max-w-2xl">
                         <p>
                             Sou psicóloga dedicada a transformar vidas através de uma escuta ética, acolhedora e fundamentada na ciência. O meu compromisso é proporcionar um espaço de cuidado seguro e confidencial, onde cada paciente seja compreendido na sua individualidade.
