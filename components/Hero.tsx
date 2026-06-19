@@ -27,8 +27,8 @@ export default function Hero() {
     };
 
     return (
-        // Alterado de 'items-center' para 'items-start pt-6' no mobile (puxa para cima) e 'md:items-center md:pt-0' no PC
-        <section id="inicio" className="relative min-h-[calc(100vh-80px)] w-full px-6 md:px-12 lg:px-20 overflow-hidden bg-[var(--color-brand-bg)] flex items-start md:items-center pt-8 pb-10 md:py-0">
+        // A MUDANÇA ESTÁ AQUI: pt-4 (pouquíssimo espaço no topo no mobile) e md:min-h-[calc(100vh-80px)] apenas para o PC
+        <section id="inicio" className="relative w-full px-6 md:px-12 lg:px-20 overflow-hidden bg-[var(--color-brand-bg)] flex items-start md:items-center pt-4 pb-12 md:py-0 md:min-h-[calc(100vh-80px)]">
 
             {/* Elementos decorativos de fundo */}
             <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-[var(--color-brand-accent)]/10 rounded-full blur-3xl pointer-events-none" />
@@ -48,12 +48,12 @@ export default function Hero() {
                         </span>
                     </motion.div>
 
-                    <motion.h1 variants={itemVariants} className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-light text-[var(--color-brand-text)] mb-4 leading-[1.15] w-full">
+                    <motion.h1 variants={itemVariants} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light text-[var(--color-brand-text)] mb-4 leading-[1.15] w-full">
                         Cuidar da mente é <br className="hidden sm:block" />
                         <span className="font-serif italic text-[var(--color-brand-accent)]">transformar vidas.</span>
                     </motion.h1>
 
-                    <motion.p variants={itemVariants} className="text-sm md:text-lg lg:text-xl text-[var(--color-brand-text)]/80 mb-8 max-w-lg font-light leading-relaxed">
+                    <motion.p variants={itemVariants} className="text-sm md:text-lg lg:text-xl text-[var(--color-brand-text)]/80 mb-6 max-w-lg font-light leading-relaxed">
                         Atendimento on-line e presencial. Um espaço seguro para você se sentir ouvido(a) e acolhido(a).
                     </motion.p>
 
@@ -70,13 +70,12 @@ export default function Hero() {
                     </motion.div>
                 </div>
 
-                {/* Coluna da Direita: Foto da Thays (Aumentada no mobile para preencher melhor) */}
+                {/* Coluna da Direita: Foto da Thays */}
                 <motion.div
                     variants={photoVariants}
-                    className="w-full md:w-[50%] lg:w-[45%] flex justify-center md:justify-end"
+                    className="w-full md:w-[50%] lg:w-[45%] flex justify-center md:justify-end mt-2 md:mt-0"
                 >
-                    {/* Largura no mobile aumentada de 220px para 270px (w-[270px]) */}
-                    <div className="relative w-[270px] sm:w-[320px] md:w-full md:max-w-[360px] lg:max-w-[420px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
+                    <div className="relative w-[280px] sm:w-[320px] md:w-full md:max-w-[360px] lg:max-w-[420px] aspect-[4/5] shadow-2xl shadow-black/5 flex items-center justify-center overflow-hidden
                                     rounded-t-[10rem] rounded-b-[1.5rem] md:rounded-b-[2rem]">
 
                         <Image
