@@ -16,9 +16,11 @@ export default function Sobre() {
 
     return (
         <section id="sobre" className="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-white overflow-hidden">
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 lg:gap-20">
 
-                {/* Coluna da Esquerda: Imagem Profissional */}
+            {/* AQUI ESTÁ A MUDANÇA: flex-col-reverse no mobile, md:flex-row no computador */}
+            <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-20">
+
+                {/* Coluna da Esquerda (Foto no PC / Baixo no Mobile) */}
                 <motion.div
                     variants={imageVariants}
                     initial="hidden"
@@ -26,7 +28,6 @@ export default function Sobre() {
                     viewport={{ once: true, margin: "-100px" }}
                     className="w-full md:w-[40%] flex justify-center"
                 >
-                    {/* Moldura minimalista premium */}
                     <div className="relative w-full max-w-[300px] md:max-w-full aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-xl shadow-black/5 bg-[var(--color-brand-bg)] border border-[var(--color-brand-accent)]/10">
                         <Image
                             src="/sobre.png"
@@ -38,7 +39,7 @@ export default function Sobre() {
                     </div>
                 </motion.div>
 
-                {/* Coluna da Direita: Biografia e Texto */}
+                {/* Coluna da Direita (Texto no PC / Cima no Mobile) */}
                 <motion.div
                     variants={textVariants}
                     initial="hidden"
@@ -50,7 +51,6 @@ export default function Sobre() {
                         Sobre Mim
                     </span>
 
-                    {/* Títulos com a cor exata do logótipo aplicada */}
                     <div className="mb-8">
                         <h2 className="text-4xl md:text-5xl font-light text-[#9C795E] leading-tight tracking-tight mb-2">
                             Dra. Thays Karolayne
@@ -62,10 +62,10 @@ export default function Sobre() {
 
                     <div className="space-y-6 text-base md:text-lg text-[var(--color-brand-text)]/80 font-light leading-relaxed max-w-2xl">
                         <p>
-                            Sou uma psicóloga dedicada a transformar vidas através de uma escuta ética, acolhedora e fundamentada na ciência. O meu compromisso é proporcionar um espaço de cuidado seguro e confidencial, onde cada paciente seja compreendido na sua individualidade.
+                            Sou psicóloga dedicada a transformar vidas através de uma escuta ética, acolhedora e fundamentada na ciência. O meu compromisso é proporcionar um espaço de cuidado seguro e confidencial, onde cada paciente seja compreendido na sua individualidade.
                         </p>
                         <p>
-                            Com pós-graduação em Neuropsicologia, atuo na avaliação e reabilitação de funções cognitivas, utilizando também os princípios da Terapia ABA no acompanhamento de pessoas com Transtorno do Espectro Autista (TEA), visando o desenvolvimento de habilidades essenciais para a autonomia e qualidade de vida.
+                            Com especializações focadas na <strong>Neuropsicologia</strong> e na <strong>Terapia ABA voltada para o Transtorno do Espectro Autista (TEA)</strong>, atuo tanto na avaliação e reabilitação de funções cognitivas quanto no desenvolvimento de habilidades essenciais para a autonomia e qualidade de vida.
                         </p>
                         <p>
                             Acredito que cuidar da mente é o primeiro passo para construir uma trajetória com mais equilíbrio, autoconhecimento e bem-estar. Estou aqui para caminhar ao seu lado nesse processo.
